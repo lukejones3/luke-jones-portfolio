@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Production data engineering, applied AI, retrieval systems and products built end to end by Luke Jones.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Luke Jones — I find the system underneath the problem.",
+    title: "Luke Jones — Data engineer & applied AI builder",
     description: "Production data engineering, applied AI and products built end to end.",
     url: siteUrl,
     siteName: "Luke Jones",
