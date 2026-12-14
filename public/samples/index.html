@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project samples — Luke Jones</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}body{max-width:960px;margin:0 auto;padding:32px 20px;line-height:1.55}h1{font-size:2rem;letter-spacing:-.04em;margin:8px 0}h2{font-size:1.25rem;margin:0 0 12px}p{max-width:75ch}.muted{opacity:.72}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;margin-top:28px}nav{display:flex;flex-direction:column;gap:6px}button{font:inherit;text-align:left;padding:10px 12px;border:1px solid #8886;border-radius:8px;background:transparent;color:inherit;cursor:pointer}button[aria-pressed=true]{border-color:#5189ab;background:#5189ab20}button:focus-visible,a:focus-visible{outline:2px solid #5189ab;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#8881;border:1px solid #8883;border-radius:8px;font-size:.84rem}ul{padding-left:22px}.pass{color:#267950}@media(prefers-color-scheme:dark){.pass{color:#8dc9a7}}@media(max-width:650px){.layout{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><a href="/">Luke Jones</a><h1>Project samples</h1><p>Small examples of how I approach real engineering problems. All records are fictional. These are standalone illustrations, not copies of private source code or production verification.</p><p class="muted">Choose a project to see the input, output and checks. Everything runs locally in your browser.</p><div class="layout"><nav id="nav" aria-label="Select a sample"></nav><main id="panel" aria-live="polite"><h2>Loading examples…</h2></main></div><script type="module">
+import {samples,verifySamples} from "./examples.mjs";
+const nav=document.getElementById("nav"), panel=document.getElementById("panel");
+function el(tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node}
+function show(sample){
+  nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===sample.id)));
+  const r=sample.run();
+  panel.replaceChildren(el("h2",sample.name),el("p",sample.problem),el("h3","Checks"));
+  const list=document.createElement("ul");
+  Object.entries(r.checks).forEach(([name,pass])=>list.append(el("li",(pass?"PASS — ":"FAIL — ")+name,pass?"pass":"")));
+  panel.append(list,el("h3","Input"),el("pre",JSON.stringify(r.input,null,2)),el("h3","Output"),el("pre",JSON.stringify(r.output,null,2)));
+}
+for(const sample of samples){const b=el("button",sample.name);b.type="button";b.dataset.id=sample.id;b.addEventListener("click",()=>show(sample));nav.append(b)}
+try{verifySamples();show(samples[0])}catch(e){panel.replaceChildren(el("h2","A fixture failed"),el("pre",String(e)))}
+</script></body></html>
