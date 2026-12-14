@@ -10,13 +10,13 @@ export default function Home() {
       <h1>Data engineering.<br/><em>Applied AI.</em></h1>
       <div className="hero-bottom">
         <p>Data engineer and independent builder working across production pipelines, applied AI, retrieval, observability, and the product wrapped around them.</p>
-        <div className="hero-actions"><ArrowLink href="#work" className="primary-button">See the systems <ArrowDown size={16}/></ArrowLink><ArrowLink href="/resume">Resume</ArrowLink></div>
+        <div className="hero-actions"><ArrowLink href="#work" className="primary-button">See the systems <ArrowDown size={16}/></ArrowLink><ArrowLink href="/resume">Resume</ArrowLink><ArrowLink href="/samples/index.html">Runnable samples</ArrowLink></div>
       </div>
       <div className="hero-grid" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
     </section>
 
     <section className="proof-strip" aria-label="Current production evidence">
-      <div><b>70k+</b><span>roles classified</span></div><div><b>1.17m</b><span>events normalized</span></div><div><b>10</b><span>ATS ecosystems</span></div><div><b>4</b><span>AI protocol families</span></div><div><b>12,000</b><span>taxonomy tests</span></div>
+      <div><b>70k+</b><span>roles classified</span></div><div><b>1.17m</b><span>events normalized</span></div><div><b>12</b><span>ATS ecosystems</span></div><div><b>4</b><span>AI protocol families</span></div><div><b>12,000</b><span>taxonomy tests</span></div>
     </section>
 
     <section className="work shell" id="work">
